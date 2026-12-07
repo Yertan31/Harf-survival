@@ -15,9 +15,11 @@ jobs:
           java-version: '17'
       - name: Derle
         run: |
+          unzip -o HarfSurvival.zip
+          cd HarfSurvival
           chmod +x gradlew
           ./gradlew build --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: harfsurvival-jar
-          path: build/libs/*.jar
+          path: HarfSurvival/build/libs/*.jar
